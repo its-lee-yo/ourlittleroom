@@ -1,1525 +1,166 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>♡ NUESTRO MUNDO DE AMOR ♡</title>
-<link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#780f25">
+
+    <title>Diciembre contigo, Rubi ♡</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-<!-- =====================================================
-     MUSIC WELCOME
-===================================================== -->
-
-<div id="musicWelcome">
-
-  <div class="welcome-window">
-
-    <div class="window-title">
-      ♡ NUESTRO MUNDO DE AMOR ♡
-      <span>_ □ ×</span>
-    </div>
-
-    <div class="welcome-inner">
-
-      <div class="welcome-decoration">
-        ♡ ♥ ♡ ♥ ♡
-      </div>
-
-      <h1>¿Un poco de musica?</h1>
-
-      <p>
-        ♪ Solo unas canciones que han hecho parte en nuestra historia ♪
-      </p>
-
-      <div class="old-buttons">
-        <button id="musicYes">Sí ♥</button>
-        <button id="musicNo">No ♡</button>
-      </div>
-
-    </div>
-
-  </div>
-
-</div>
-
-
-<!-- =====================================================
-     WEBSITE
-===================================================== -->
-
-<div id="website">
-
-  <!-- TOP DECORATION -->
-
-  <div class="top-stripes"></div>
-
-  <header>
-
-    <div class="tiny-top">
-      ♡ bienvenida a nuestro rincon online ♡
-    </div>
-
-    <h1>♡ NUSTRO PEQUENO MUNDO ♡</h1>
-
-    <div class="subtitle">
-      ♥ un sitio web solo para ti ♥
-    </div>
-
-    <div class="sparkle-line">
-      ✧･ﾟ: *✧･ﾟ:* *:･ﾟ✧*:･ﾟ✧
-    </div>
-
-    <div class="marquee">
-      <span>
-        ♥ Princesita Rubi, esta pagina es solo nuestra ♥
-      </span>
-    </div>
-
-  </header>
-
-
-  <!-- ===================================================
-       layout prinpipal
-  =================================================== -->
-
-  <div class="layout">
-
-
-    <!-- SIDEBAR -->
-
-    <aside>
-
-      <div class="sidebar-stripes"></div>
-
-      <div class="sidebar-content">
-
-        <div class="side-box">
-
-          <div class="side-title">
-            ♡ ¿Buscas algo?
-          </div>
-
-          <a href="#home">♡ Casa</a>
-          <a href="#story">♡ Historia</a>
-          <a href="#distance">♡ Lejos</a>
-          <a href="#memories">♡ Memorias</a>
-          <a href="#littlethings">♡ Detallitos</a>
-          <a href="#chapter">♡ Oscuridad</a>
-          <a href="#letter">♡ Mi carta</a>
-          <a href="#future">♡ Futuro</a>
-          <a href="#question">♡ ???</a>
-
-        </div>
-
-
-        <div class="side-box">
-
-          <div class="side-title">
-            ♡ Mientras tanto...
-          </div>
-
-          <div class="currently">
-
-            Pensando en ti... ♡
-
-            <br><br>
-
-            ♪ Escuchando:
-
-            <br>
-
-            <span id="sideSong">
-              nothing
-            </span>
-
-          </div>
-
-        </div>
-
-
-        <div class="side-box">
-
-          <div class="side-title">
-            ♡ Sobre este sitio
-          </div>
-
-          <div class="about-site">
-
-            Hecho con:
-            <br>
-            ♡ Amor
-            <br>
-            ♡ Nostalgia
-            <br>
-            ♡ Y mucho mas amor
-
-            <br><br>
-
-            Eres mi todo
-            <br>
-            Honguito Lindo ♥
-
-          </div>
-
-        </div>
-
-
-        <div class="side-box visitor">
-
-          <div class="side-title">
-            ♡ Vistitas
-          </div>
-
-          <div class="counter">
-            000001
-          </div>
-
-        </div>
-
-
-        <div class="side-box">
-
-          <div class="side-title">
-            ♡ 
-          </div>
-
-          <div class="blinkie">
-            ♥ Hecho con AMOR ♥
-          </div>
-
-          <div class="blinkie">
-            ♡ 100% us ♡
-          </div>
-
-        </div>
-
-      </div>
-
-    </aside>
-
-
-    <!-- =================================================
-         CONTENT
-    ================================================= -->
-
-    <main>
-
-
-      <!-- HOME -->
-
-      <section id="home">
-
-        <div class="welcome-box">
-
-          <div class="box-header">
-            ♡ Bienvenida 
-          </div>
-
-          <div class="welcome-content">
-
-            <div class="welcome-hearts">
-              ♥ ♡ ♥ ♡ ♥
-            </div>
-
-            <h2>Hola, amor ♡</h2>
-
-            <p>
-              Hice este espacio solo para los dos.
-            </p>
-
-            <p>
-              Un lugar en el internet que nos pertenece
-              y a nuestra historia.
-            </p>
-
-            <p>
-              Asi que tomate tu tiempo y navega
-              pero solo si piensas en mi mientras.
-            </p>
-
-            <div class="under-construction">
-              ♡♥♡ ESTA PAGINA SIGUE EN CONSTRUCCION ♡♥♡
-              <br>
-              porque nuestra historia no ha acabado...
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <div class="home-profile">
-
-          <div class="photo-polaroid">
-
-            <img
-              id="profilePhoto"
-              src=""
-              alt="us"
-            >
-
-            <div>
-              ♡ us ♡
-            </div>
-
-          </div>
-
-
-          <div class="home-text">
-
-            <h3>♡ Hola, hola ♡</h3>
-
-            <p>
-              Me atrevo a decir con total seguridad, que esta es una de mis fotos favoritas, por no decir que es la que mas me gusta.
-            </p>
-
-            <p>
-              No solo fue tomada en un momento tan especial y de los mas preciados para mi como ese, sino que la belleza de tu cara mas el ambiente en ese momento es lo que la hace tan unica.
-            </p>
-
-            <p>
-              La veo siempre, y cada vez que la veo que me hace sentir la mis alegria, satisfaccion y calma al saber que tengo a una munequita hecha y derecha como mi pareja... Pero no es lo unico que tengo por decir, sigue bajando...
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-
-      <!-- STORY -->
-
-      <section id="story">
-
-        <div class="section-heading">
-          ♡ NOSOTROS ♡
-        </div>
-
-        <div class="old-window">
-
-          <div class="window-bar">
-            nosotros.txt
-          </div>
-
-          <div class="window-content">
-
-            <p>
-              Aqui es donden empieza todo.
-            </p>
-
-            <p>
-              <span class="editable">
-                Quien lo diria, aquella conversacion sobre la escuela y pelea entre franceses y espanoles fue lo que emepezo todo. Dos personas tan distintas que lograban conectarse y hacer el tema mas aburrido algo divertido que cualquier chiste existente. Quien diria que ese dia yo seria el afortunado de conocer a esa princesita en su mundo rosado, que empezo a iluminar mi dia a dia.
-              </span>
-            </p>
-
-            <p>
-              Chistes, conversaciones, momentos y memorias, todas esas cosas que sin darnos cuenta fueron formando un vinculo fuerte y especial.
-            </p>
-
-            <p>
-              <span class="editable">
-                Momentos buenos, momentos no tan buenos. Tiempo que pasamos hablando, jugando, conociendonos mas y amandonos. Sea lo que sea, el tiempo de los dos siempre ha sido juntos, y eso es lo que vale.
-              </span>
-            </p>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-
-      <!-- DISTANCE -->
-
-      <section id="distance">
-
-        <div class="section-heading">
-          ♡ INCLUSO A DISTANCIA ♡
-        </div>
-
-        <div class="distance-window">
-
-          <div class="distance-person">
-            ♡
-            <br>
-            <b>YO</b>
-          </div>
-
-          <div class="distance-middle">
-
-            . . . . . . . . . . . . . . . .
-            <br>
-            ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥
-            <br>
-            . . . . . . . . . . . . . . . .
-
-          </div>
-
-          <div class="distance-person">
-            ♥
-            <br>
-            <b>TU</b>
-          </div>
-
-        </div>
-
-        <p class="center">
-          distintos lugares, mismos sentimientos 
-        </p>
-
-      </section>
-
-
-
-      <!-- MEMORIES -->
-
-      <section id="memories">
-
-        <div class="section-heading">
-          ♡ MEMORIAS ♡
-        </div>
-
-        <p class="center">
-          PEDAZOS DE NOSOTROS ♥
-        </p>
-
-        <div id="photoGallery" class="photo-gallery">
-        </div>
-
-      </section>
-
-
-
-      <!-- LITTLE THINGS -->
-
-      <section id="littlethings">
-
-        <div class="section-heading">
-          ♡ COSAS QUE AMO DE TI ♡
-        </div>
-
-        <div class="little-table">
-
-          <div>♡ Tu sonrisa
-</div>
-          <div>♥ Tu sensibilidad y sentimientos grandes
-</div>
-          <div>♡ Tu carita y cuerpo
-</div>
-
-          <div>♥ Tu manera de expresarte</div>
-          <div>♡ CADA una de tus cartas y detalles
-</div>
-          <div>♥ Simplemente a mi princesa
-</div>
-
-        </div>
-
-        <p class="center small">
-          y aproximadamente 982374982374 cosas mas...
-        </p>
-
-      </section>
-
-
-
-      <!-- DIFFICULT CHAPTER -->
-
-      <section id="chapter">
-
-        <div class="section-heading">
-          ♡ LA OSCURIDAD ♡
-        </div>
-
-        <div class="old-window">
-
-          <div class="window-bar">
-            algo_que_debo_decir.txt
-          </div>
-
-          <div class="window-content">
-
-            <p>
-              No todo ha sido perfecto y lo admito
-            </p>
-
-            <p>
-              Hemos tenido capitulos complicados,
-              cosas que se volvieron dificiles
-              y errores por doquier.
-            </p>
-
-            <p>
-              Pero no, no quiero eliminarlo
-            </p>
-
-            <p>
-                Porque hemos aprendido cosas de todos esos momentos duros
-            </p>
-
-            <p>
-              Y de alguna manera, despues de todo eso
-                no nos hemos separado ni un segundo.
-            </p>
-
-            <div class="center heart">
-              ♥
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-
-      <!-- LETTER -->
-
-      <section id="letter">
-
-        <div class="section-heading">
-          ♡ MI CARTA PARA RUBI ♡
-        </div>
-
-        <div class="lined-paper">
-
-          <div class="letter-decoration">
-            ♡ ♥ ♡
-          </div>
-
-          <p>Mi amor,
-</p>
-
-          <p>
-            Los dias han sido dificiles, y sinceramente no se como expresar con unas simple frases todo lo que siento por ti.
-          </p>
-
-          <p>
-            Asi que trate de expresar mi amor de una manera alternativa...
-          </p>
-
-          <p>
-            Cada segundo, mensaje, momento que hemos pasado juntos no se compara con nada. Incluso estando mal y al borde de dejar todo de lado, jamás lo he querido ni nos hemos soltado.
-          </p>
-
-          <p>
-            Mi vida he decidido pasarla junto a ti, porque no me importa que me digan de mi, de ti, de nosotros. Yo soy el que esta viviendo toda esta experiencia junto a ti y no hay nada mejor que levantarme sabiendo que te tengo a ti en mi futuro todos los dias.
-          </p>
-
-          <p>
-    Tanto es mi sentimiento que siento que decirte te amo no vale de nada porque significa muy poco comparado con todo lo que yo siento por ti. Estoy loco por ti y no quisiera nada distinto. 
-          </p>
-
-          <p>
-            Si me lo permites, me quedare a tu lado y luchare hasta lograr todo lo que nos hemos prometido durante toda esta relacion.
-          </p>
-
-          <p>
-            Porque aunque pienses que merezco a alguien mas
-          </p>
-
-          <p class="signature">
-            No pensaria en elegir a nadie mas que a Rosario, Rubi, mi princesa. ♡
-          </p>
-
-        </div>
-
-      </section>
-
-
-
-      <!-- FUTURE -->
-
-      <section id="future">
-
-        <div class="section-heading">
-          ♡ FUTURO ♡
-        </div>
-
-        <div class="future-window">
-
-          <p>
-            Sinceramente, no se como se vea el futoro.
-          </p>
-
-          <p>
-            Pero se que me gustaria poner en el.
-          </p>
-
-          <div class="future-list">
-
-            ♡ Mas de mi lindura
-            <br>
-            ♥ Mas conversaciones
-            <br>
-            ♡ Mas citas
-            <br>
-            ♥ Mas chistes tontos
-            <br>
-            ♡ Mas memorias
-            <br>
-            ♥ Mas de nosotros
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-
-      <!-- =================================================
-           FINAL QUESTION
-      ================================================= -->
-
-      <section id="question" class="question-section">
-
-        <div class="question-window">
-
-          <div class="window-bar">
-            pregunta_importante.exe
-          </div>
-
-          <div class="question-content">
-
-            <div class="question-decoration">
-              ♡ ♥ ♡ ♥ ♡
-            </div>
-
-            <h2>
-              Asi que...
-            </h2>
-
-            <p class="question-big">
-              ¿Quieres volver a escribir
-              esta historia conmigo?
-            </p>
-
-            <p>
-              ¿Quieres volver a elegirme?
-            </p>
-
-            <div class="question-decoration">
-              ♥ ♥ ♥
-            </div>
-
-            <button id="yesButton" class="yes-button">
-              SÍ ♥
-            </button>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-
-      <!-- =================================================
-           LETTERS — HIDDEN UNTIL YES
-      ================================================= -->
-
-      <section id="letters" class="letters-section">
-
-        <div class="section-heading">
-          ♡ NUESTRO MAILBOX ♡
-        </div>
-
-        <div class="mailbox-intro">
-
-          <div class="mail-icon">
-            ✉
-          </div>
-
-          <h2>
-            aqui empieza la nueva historia ♡
-          </h2>
-
-          <p>
-            ahora podemos dejarnos cartas, mensajitos, lo que sea por aqui
-          </p>
-
-          <button id="newLetterButton" class="old-button">
-            ✉ escribe algo...
-          </button>
-
-        </div>
-
-        <div id="lettersList">
-        </div>
-
-      </section>
-
-
-      <footer>
-
-        ♡ our little world ♡
-        <br>
-
-        hecho el:
-        09/15/2002
-
-        <br><br>
-
-        ♥ hecho con amor ♥
-
-      </footer>
-
-    </main>
-
-  </div>
-
-</div>
-
-
-
-<!-- =====================================================
-     MUSIC PLAYER
-===================================================== -->
-
-<div id="musicPlayer">
-
-  <div class="player-title">
-    ♫ OUR MP3 PLAYER ♫
-  </div>
-
-  <div id="songName">
-    nothing playing
-  </div>
-
-  <div class="player-buttons">
-
-    <button id="prevSong">
-      ◀◀
-    </button>
-
-    <button id="playPause">
-      ▶
-    </button>
-
-    <button id="nextSong">
-      ▶▶
-    </button>
-
-  </div>
-
-  <div class="volume">
-    VOL:
-    <input
-      id="volume"
-      type="range"
-      min="0"
-      max="1"
-      step="0.01"
-      value="0.7"
-    >
-  </div>
-
-  <div id="musicError"></div>
-
-  <audio id="audio"></audio>
-
-</div>
-
-
-
-<!-- =====================================================
-     PHOTO MODAL
-===================================================== -->
-
-<div id="photoModal">
-
-  <div class="photo-viewer">
-
-    <button
-      id="closePhoto"
-      class="photo-close"
-    >
-      X
-    </button>
-
-    <img
-      id="bigPhoto"
-      src=""
-      alt="memory"
-    >
-
-    <div id="bigPhotoCaption">
-      ♡ memoria ♡
-    </div>
-
-  </div>
-
-</div>
-
-
-
-<!-- =====================================================
-     LETTER MODAL
-===================================================== -->
-
-<div id="letterModal">
-
-  <div class="letter-window">
-
-    <div class="window-bar">
-
-      escribe_algo.txt
-
-      <button id="closeLetter">
-        X
-      </button>
-
-    </div>
-
-    <div class="letter-form">
-
-      <label>
-        titulo:
-      </label>
-
-      <input
-        id="letterTitle"
-        type="text"
-      >
-
-      <label>
-        de:
-      </label>
-
-      <input
-        id="letterAuthor"
-        type="text"
-      >
-
-      <label>
-        tu mensaje:
-      </label>
-
-      <textarea
-        id="letterBody"
-      ></textarea>
-
-      <button
-        id="saveLetter"
-        class="old-button"
-      >
-        ENVIA ♥
-      </button>
-
-      <div id="letterStatus"></div>
-
-    </div>
-
-  </div>
-
-</div>
-
-
-
-<!-- =====================================================
-     YES SCREEN
-===================================================== -->
-
-<div id="yesScreen">
-
-  <div id="heartRain"></div>
-
-  <div class="yes-window">
-
-    <div class="window-bar">
-      ♥ NUEVO_MENSAJE.exe
-    </div>
-
-    <div class="yes-content">
-
-      <div class="big-hearts">
-        ♥ ♡ ♥ ♡ ♥
-      </div>
-
-      <h1>
-        DIJO QUE SI ♥
-      </h1>
-
-      <p>
-        cargando nuevo capitulo...
-      </p>
-
-      <div class="loading-bar">
-        <div></div>
-      </div>
-
-      <p class="new-chapter">
-        ♡ la historia continua ♡
-      </p>
-
-      <button
-        id="openLetters"
-        class="old-button"
-      >
-        ✉ ENTRA EN UN NUEVO CAPITULO
-      </button>
-
-    </div>
-
-  </div>
-
-</div>
-
-
-<script src="script.js"></script>
-
-</body>
-
-<!-- =========================================================
-     SEASON SYSTEM
-========================================================= -->
-
-<div id="seasonController">
-
-  <div class="season-controller-inner">
-
-    <div class="season-controller-title">
-      ♡ NUESTRO MUNDO DE AMOR ♡
-    </div>
-
-    <div class="season-controller-line">
-      <span>Temporadas</span>
-
-      <select id="seasonSelect">
-        <option value="spooky">Spooky Version</option>
-        <option value="nuevo-comienzo">Nuevo Comienzo</option>
-      </select>
-    </div>
-
-  </div>
-
-</div>
-
-
-<!-- =========================================================
-     SPOOKY VERSION
-========================================================= -->
-
-<div id="spookySeason">
-
-  <div class="spooky-page">
-
-    <!-- decoración superior -->
-    <div class="spooky-top-decor">
-
-      <span class="spooky-bat bat-one">RUBI</span>
-      <span class="spooky-moon">☾</span>
-      <span class="spooky-ghost ghost-one">LEO</span>
-
-    </div>
-
-
-    <!-- CABECERA -->
-    <header class="spooky-header">
-
-      <div class="spooky-window-bar">
-        <span>♡ SPOOKY VERSION ♡</span>
-
-        <span class="window-buttons">
-          _ □ ×
-        </span>
-      </div>
-
-      <div class="spooky-header-content">
-
-        <div class="spooky-small-label">
-          .
-        </div>
-
-        <h1>
-          ♡ NUESTRO RINCÓN DE AMOR ♡
-        </h1>
-
-        <div class="spooky-version-label">
-          SPOOKY VERSION
-        </div>
-
-        <p>
-          mas recuerdos con un toque de oscuridad
-        </p>
-
-      </div>
-
+    <div class="snow-layer" aria-hidden="true"></div>
+
+    <header class="top-bar">
+        <span>✦ EDICIÓN NAVIDEÑA 2026 ✦</span>
+        <span>HECHO CON AMOR ♡</span>
     </header>
 
+    <main class="page-container">
 
-    <!-- DECORACIÓN LATERAL -->
-    <div class="spooky-decoration-row">
+        <section class="intro">
 
-      <div class="spooky-pumpkin">
-        PUMPKIN
-      </div>
+            <div class="small-decoration">❄ ✧ ❄</div>
 
-      <div class="spooky-line"></div>
+            <p class="eyebrow">
+                un pequeño regalo para alguien especial
+            </p>
 
-      <div class="spooky-heart">
-        ♥
-      </div>
+            <h1>
+                Diciembre <em>contigo,</em><br>
+                Rubi ♡
+            </h1>
 
-      <div class="spooky-line"></div>
+            <p class="intro-text">
+                24 días, 24 pequeñas sorpresas.<br>
+                Una para recordarte lo mucho que te quiero.
+            </p>
 
-      <div class="spooky-ghost-box">
-        GHOST
-      </div>
+            <div class="progress-box">
 
-    </div>
+                <div class="progress-heading">
+                    <span>TU CALENDARIO NAVIDEÑO</span>
+                    <span id="progress-label">0 / 24</span>
+                </div>
 
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="spooky-main">
-
-
-      <!-- COLUMNA IZQUIERDA -->
-      <aside class="spooky-sidebar">
-
-        <div class="spooky-window">
-
-          <div class="spooky-window-title">
-            ♡ NAVEGACIÓN
-          </div>
-
-          <div class="spooky-window-body">
-
-            <button data-spooky-target="spookyHome">
-              Inicio
-            </button>
-
-            <button data-spooky-target="spookyMemories">
-              Memorias
-            </button>
-
-            <button data-spooky-target="spookyBoard">
-              Tablón
-            </button>
-
-            <button data-spooky-target="spookyLetters">
-              Cartas
-            </button>
-
-            <button data-spooky-target="spookyMusic">
-              Musica
-            </button>
-
-          </div>
-
-        </div>
-
-
-        <div class="spooky-note">
-
-          <div class="note-title">
-            nota
-          </div>
-
-          <p>
-            esta versión queda guardada como una temporada
-            independiente de la temporada, asi que ven a visitarla cuando sientas nostalgia
-          </p>
-
-        </div>
-
-
-        <div class="spooky-mailbox-button">
-
-          <button id="spookyNotificationsButton">
-
-            MAILBOX
-
-            <span id="spookyNotificationCount">
-              0
-            </span>
-
-          </button>
-
-        </div>
-
-      </aside>
-
-
-      <!-- COLUMNA PRINCIPAL -->
-      <section class="spooky-content">
-
-
-        <!-- INICIO -->
-        <section
-          id="spookyHome"
-          class="spooky-section spooky-active-section"
-        >
-
-          <div class="spooky-intro-window">
-
-            <div class="spooky-window-title">
-              ♡ BIENVENIDA, PRINCESA ♡
             </div>
 
-            <div class="spooky-intro-inner">
+        </section>
 
-              <div class="spooky-intro-stamp">
-                Rubi..
-              </div>
+        <section class="calendar-section">
 
-              <div>
+            <div class="section-heading">
+                <span>✧</span>
+                <h2>Abre tu regalito</h2>
+                <span>✧</span>
+            </div>
 
-                <h2>
-                  nuestro pequeño rincon
-                </h2>
+            <p class="section-description">
+                Cada cajita guarda algo que preparé para ti.
+            </p>
 
-                <p>
-                  Esta es nuestra versión tenebrosa.
-                  Un espacio diferente, pero con la misma
-                  amor que hemos ido teniendno.
+            <div class="calendar-grid" id="calendar-grid">
+
+                <p class="loading">
+                    Preparando tus regalitos... ♡
                 </p>
 
-                <p>
-                  Aquí podemos dejar recuerdos, cartas,
-                  deseos y pequeñas cosas para volver
-                  a encontrarlas después.
-                </p>
-
-              </div>
-
             </div>
 
-          </div>
-
-
-          <!-- TRES BLOQUES -->
-          <div class="spooky-card-grid">
-
-            <button
-              class="spooky-card"
-              data-spooky-target="spookyLetters"
-            >
-
-              <span class="card-symbol">MAIL</span>
-
-              <strong>
-                Cartas
-              </strong>
-
-              <small>
-                Nuestro buzon
-              </small>
-
-            </button>
-
-
-            <button
-              class="spooky-card"
-              data-spooky-target="spookyBoard"
-            >
-
-              <span class="card-symbol">BOARD</span>
-
-              <strong>
-                Tablero
-              </strong>
-
-              <small>
-                Quejas, deseos y tareas
-              </small>
-
-            </button>
-
-
-            <button
-              class="spooky-card"
-              data-spooky-target="spookyMemories"
-            >
-
-              <span class="card-symbol">PHOTO</span>
-
-              <strong>
-                Memorias
-              </strong>
-
-              <small>
-                Fotos, vídeos y audios
-              </small>
-
-            </button>
-
-          </div>
-
-
-          <!-- BLOQUE ANIVERSARIO -->
-          <div class="spooky-anniversary">
-
-            <div class="spooky-anniversary-side">
-              Muehehe
-            </div>
-
-            <div>
-
-              <h3>
-                una temporada para nosotros
-              </h3>
-
-              <p>
-                Algunas etapas terminan, pero no desaparecen.
-                Esta quedara guardada junto a las anteriores.
-              </p>
-
-            </div>
-
-          </div>
+            <p id="status" class="calendar-status"></p>
 
         </section>
 
+        <section class="bottom-note">
 
-        <!-- MEMORIAS -->
-        <section
-          id="spookyMemories"
-          class="spooky-section"
-        >
+            <div class="ornament">❦</div>
 
-          <div class="spooky-section-heading">
-            ♡ MEMORIAS SPOOKY ♡
-          </div>
+            <p>
+                Aunque estemos lejos, quiero que tengas<br>
+                un pedacito de mí contigo cada día.
+            </p>
 
-          <p class="spooky-section-description">
-            Aquí se guardarán las fotos, vídeos y audios
-            que pertenezcan a esta temporada.
-          </p>
-
-          <div class="spooky-upload-box">
-
-            <label>
-              título
-              <input
-                id="spookyMemoryTitle"
-                type="text"
-                placeholder="nombre del recuerdo"
-              >
-            </label>
-
-            <label>
-              descripcion
-              <textarea
-                id="spookyMemoryDescription"
-                placeholder="un pequeño texto..."
-              ></textarea>
-            </label>
-
-            <label>
-              archivo
-              <input
-                id="spookyMemoryFile"
-                type="file"
-                accept="image/*,video/*,audio/*"
-              >
-            </label>
-
-            <button id="spookyUploadMemory">
-              GUARDAR RECUERDO
-            </button>
-
-            <div id="spookyMemoryStatus"></div>
-
-          </div>
-
-          <div
-            id="spookyMemoryGallery"
-            class="spooky-memory-gallery"
-          ></div>
+            <span>con todo mi cariño ♡</span>
 
         </section>
 
-
-        <!-- TABLÓN -->
-        <section
-          id="spookyBoard"
-          class="spooky-section"
-        >
-
-          <div class="spooky-section-heading">
-            ♡ NUESTRO TABLERO ♡
-          </div>
-
-          <div class="spooky-board-types">
-
-            <button
-              class="spooky-board-type active"
-              data-board-type="queja"
-            >
-              QUEJAS
-            </button>
-
-            <button
-              class="spooky-board-type"
-              data-board-type="deseo"
-            >
-              DESEOS
-            </button>
-
-            <button
-              class="spooky-board-type"
-              data-board-type="tarea"
-            >
-              TAREAS
-            </button>
-
-          </div>
-
-
-          <div class="spooky-board-form">
-
-            <input
-              id="spookyBoardAuthor"
-              type="text"
-              placeholder="tu nombre"
-            >
-
-            <textarea
-              id="spookyBoardContent"
-              placeholder="escribe aquí..."
-            ></textarea>
-
-            <button id="spookyAddBoard">
-              AÑADIR AL TABLERO
-            </button>
-
-          </div>
-
-
-          <div
-            id="spookyBoardList"
-            class="spooky-board-list"
-          ></div>
-
-        </section>
-
-
-        <!-- CARTAS -->
-        <section
-          id="spookyLetters"
-          class="spooky-section"
-        >
-
-          <div class="spooky-section-heading">
-            ♡ SPOOKY MAIL ♡
-          </div>
-
-          <p class="spooky-section-description">
-            Escribe cartas o pensamientos en esta nueva temporada.
-          </p>
-
-
-          <div class="spooky-letter-form">
-
-            <input
-              id="spookyLetterAuthor"
-              type="text"
-              placeholder="tu nombre"
-            >
-
-            <input
-              id="spookyLetterTitle"
-              type="text"
-              placeholder="título de la carta"
-            >
-
-            <textarea
-              id="spookyLetterBody"
-              placeholder="escribe tu carta..."
-            ></textarea>
-
-            <button id="spookySaveLetter">
-              DEJAR CARTA
-            </button>
-
-            <div id="spookyLetterStatus"></div>
-
-          </div>
-
-
-          <div
-            id="spookyLettersList"
-            class="spooky-letters-list"
-          ></div>
-
-        </section>
-
-
-        <!-- MÚSICA -->
-        <section
-          id="spookyMusic"
-          class="spooky-section"
-        >
-
-          <div class="spooky-section-heading">
-            ♫ SPOOKY RADIO ♫
-          </div>
-
-          <p class="spooky-section-description">
-            Nuestra PLAYLIST MORTAL
-          </p>
-
-          <div class="spooky-player-info">
-
-            <div class="spooky-player-screen">
-
-              <span>
-                NOW PLAYING
-              </span>
-
-              <strong id="spookySongTitle">
-                Cargando música...
-              </strong>
-
-            </div>
-
-            <div class="spooky-player-controls">
-
-              <button id="spookyPrev">
-                ◀
-              </button>
-
-              <button id="spookyPlay">
-                PLAY
-              </button>
-
-              <button id="spookyNext">
-                ▶
-              </button>
-
-            </div>
-
-            <div
-              id="spookySongList"
-              class="spooky-song-list"
-            ></div>
-
-          </div>
-
-        </section>
-
-
-      </section>
+        <footer>
+            <span>MADE WITH ♡ FOR RUBI</span>
+            <span>DECEMBER 2026</span>
+        </footer>
 
     </main>
 
 
-    <!-- DECORACIÓN INFERIOR -->
-    <div class="spooky-bottom-decoration">
+    <!-- VENTANA DEL REGALO -->
 
-      <span>Leo</span>
+    <div class="modal-overlay" id="gift-modal" aria-hidden="true">
 
-      <div></div>
+        <div class="gift-window" role="dialog" aria-modal="true" aria-labelledby="modal-title">
 
-      <span>♥</span>
+            <div class="window-titlebar">
 
-      <div></div>
+                <span>✧ UN REGALITO PARA TI ✧</span>
 
-      <span>Rubi</span>
+                <button
+                    class="close-button"
+                    id="close-modal"
+                    aria-label="Cerrar"
+                >
+                    ×
+                </button>
 
-    </div>
+            </div>
 
+            <div class="window-content">
 
-    <footer class="spooky-footer">
+                <div class="modal-decoration">🎁</div>
 
-      ♡ NUESTRO MUNDO DE AMOR ♡
+                <p class="modal-day" id="modal-day">
+                    DÍA 01
+                </p>
 
-      <span>
-        SPOOKY VERSION
-      </span>
+                <h2 id="modal-title">
+                    Un pequeño regalo
+                </h2>
 
-    </footer>
+                <div class="modal-divider">
+                    ✦ ❄ ✦
+                </div>
 
-  </div>
+                <div class="gift-text" id="modal-content"></div>
 
+                <div class="gift-images" id="modal-images"></div>
 
-  <!-- =======================================================
-       ÚNICO REPRODUCTOR SPOOKY
-  ======================================================== -->
+                <p class="modal-signature">
+                    con amor, para mi princesita ♡
+                </p>
 
-  <div id="spookyMiniPlayer">
+            </div>
 
-    <div class="spooky-mini-top">
+            <div class="window-footer">
+                ♡ DICIEMBRE CONTIGO ♡
+            </div>
 
-      <span>
-        SPOOKY MP3
-      </span>
-
-      <button id="spookyMiniClose">
-        ×
-      </button>
-
-    </div>
-
-    <div
-      id="spookyMiniSong"
-      class="spooky-mini-song"
-    >
-      Cargando...
-    </div>
-
-    <div class="spooky-mini-controls">
-
-      <button id="spookyMiniPrev">
-        ◀
-      </button>
-
-      <button id="spookyMiniPlay">
-        PLAY
-      </button>
-
-      <button id="spookyMiniNext">
-        ▶
-      </button>
+        </div>
 
     </div>
 
-  </div>
-
-
-  <audio
-    id="spookyAudio"
-    preload="metadata"
-  ></audio>
-
-
-  <!-- NOTIFICACIONES -->
-  <div
-    id="spookyNotifications"
-    class="spooky-notifications"
-  >
-
-    <div class="spooky-notifications-window">
-
-      <div class="spooky-window-title">
-
-        Novedades
-
-        <button id="spookyNotificationsClose">
-          ×
-        </button>
-
-      </div>
-
-      <div
-        id="spookyNotificationsList"
-        class="spooky-notifications-list"
-      ></div>
-
-    </div>
-
-  </div>
-
-</div>
-  </home>
+</body>
+</html>
