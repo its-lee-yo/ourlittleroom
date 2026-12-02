@@ -1,2593 +1,722 @@
-/* =====================================================
-   SUPABASE
-===================================================== */
-
-const SUPABASE_URL =
-  "https://pphfojfvrqzwumugqlil.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_eIRHuym799838CE6DWnRLg_lZO0EcEM";
-
-const supabaseClient =
-  window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
-
-const STORAGE_URL =
-  `${SUPABASE_URL}/storage/v1/object/public`;
-
-
-/* =====================================================
-   PHOTOS
-=====================================================
-   
-===================================================== */
-
-const photos = [
-
-  {
-    file: "amor.jpg",
-    caption: "♡ cartitas ♡"
-  },
-
-  {
-    file: "grr.jpg",
-    caption: "♥ una de mis favoritas ♥"
-  },
-
-  {
-    file: "us.jpg",
-    caption: "♡ nosotros ♡"
-  },
-
-  {
-    file: "WOWOW.jpg",
-    caption: "♥ tu bella carita ♥"
-  },
-
-  {
-    file: "leito.jpg",
-    caption: "♡ juntos desde lejos ♡"
-  },
-
-  {
-    file: "acta.jpg",
-    caption: "♥ siempre nosotros ♥"
-  }
-
-];
-
-
-/* =====================================================
-   PHOTO URL
-===================================================== */
-
-function getPhotoURL(file) {
-
-  return `${STORAGE_URL}/fotos/${encodeURIComponent(file)}`;
-
+:root {
+    --wine: #780f25;
+    --dark-wine: #430918;
+    --red: #a82038;
+    --cream: #fff4df;
+    --gold: #e8bd70;
+    --green: #174b37;
+    --dark-green: #0c3025;
+    --text: #4a1721;
 }
 
-
-/* =====================================================
-   LOAD PHOTOS
-===================================================== */
-
-function loadPhotos() {
-
-  const gallery =
-    document.getElementById("photoGallery");
-
-  gallery.innerHTML = "";
-
-
-  photos.forEach((photo, index) => {
-
-    const card =
-      document.createElement("div");
-
-    card.className =
-      "memory-photo";
-
-
-    const img =
-      document.createElement("img");
-
-    img.src =
-      getPhotoURL(photo.file);
-
-    img.alt =
-      photo.caption;
-
-
-    img.onerror = function () {
-
-      this.src =
-        "https://placehold.co/600x600/fff0f6/b64d78?text=♡+PHOTO+HERE+♡";
-
-    };
-
-
-    const caption =
-      document.createElement("div");
-
-    caption.className =
-      "photo-caption";
-
-    caption.textContent =
-      photo.caption;
-
-
-    card.appendChild(img);
-
-    card.appendChild(caption);
-
-
-    card.addEventListener(
-      "click",
-      () => {
-
-        openPhoto(
-          getPhotoURL(photo.file),
-          photo.caption
-        );
-
-      }
-    );
-
-
-    gallery.appendChild(card);
-
-  });
-
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
+body {
+    min-height: 100vh;
+    color: var(--cream);
+    font-family: "Nunito", sans-serif;
 
-/* =====================================================
-   PROFILE PHOTO
-=====================================================
+    background:
+        radial-gradient(ellipse at top, #a42a40 0%, transparent 55%),
+        linear-gradient(145deg, #260b18, #4b1023 50%, #160d1b);
 
-   CAMBIA ESTE NOMBRE POR LA FOTO
-   QUE QUIERAS USAR COMO PRINCIPAL.
-===================================================== */
-
-const profilePhoto =
-  document.getElementById("profilePhoto");
-
-
-profilePhoto.src =
-  getPhotoURL("cachetes.jpg");
-
-
-profilePhoto.onerror =
-  function () {
-
-    this.src =
-      "https://placehold.co/600x600/fff0f6/b64d78?text=♡+OUR+PHOTO+♡";
-
-  };
-
-
-/* =====================================================
-   PHOTO MODAL
-===================================================== */
-
-const photoModal =
-  document.getElementById("photoModal");
-
-
-const bigPhoto =
-  document.getElementById("bigPhoto");
-
-
-const bigPhotoCaption =
-  document.getElementById("bigPhotoCaption");
-
-
-function openPhoto(url, caption) {
-
-  bigPhoto.src = url;
-
-  bigPhotoCaption.textContent =
-    caption;
-
-  photoModal.classList.add("visible");
-
+    overflow-x: hidden;
 }
 
+/* BARRA SUPERIOR */
 
-document
-  .getElementById("closePhoto")
-  .addEventListener(
-    "click",
-    () => {
+.top-bar {
+    min-height: 35px;
+    padding: 9px 7%;
 
-      photoModal.classList.remove("visible");
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
 
-      bigPhoto.src = "";
+    background: linear-gradient(#f2d89e, #c99b54 48%, #9d6d32);
 
-    }
-  );
+    color: #481321;
 
+    border-bottom: 2px solid #ffe6ad;
 
-photoModal.addEventListener(
-  "click",
-  event => {
-
-    if (event.target === photoModal) {
-
-      photoModal.classList.remove("visible");
-
-      bigPhoto.src = "";
-
-    }
-
-  }
-);
-
-
-/* =====================================================
-   MUSIC
-=====================================================
-
-   ESTOS SON LOS NOMBRES EXACTOS
-   QUE APARECEN EN TU BUCKET MUSIC.
-===================================================== */
-
-const songs = [
-
-  {
-    title: "Muñequita linda",
-    artist: "Los Panchos",
-    file: "rubidubi-linda.mp3"
-  },
-
-  {
-    title: "Besos de fuego",
-    artist: "Trío Los Jaibos",
-    file: "besos-de-rubi.mp3"
-  },
-
-  {
-    title: "Cien años",
-    artist: "Pedro Infante",
-    file: "mas-rubi.mp3"
-  },
-
-  {
-    title: "Corazón de melón",
-    artist: "Los Panchos",
-    file: "corazon-de-rubi.mp3"
-  }
-
-];
-
-
-let currentSong = 0;
-
-let isPlaying = false;
-
-
-const audio =
-  document.getElementById("audio");
-
-
-const songName =
-  document.getElementById("songName");
-
-
-const sideSong =
-  document.getElementById("sideSong");
-
-
-const playPause =
-  document.getElementById("playPause");
-
-
-const musicError =
-  document.getElementById("musicError");
-
-
-const volume =
-  document.getElementById("volume");
-
-
-/* =====================================================
-   MUSIC URL
-===================================================== */
-
-function getMusicURL(file) {
-
-  return `${STORAGE_URL}/music/${encodeURIComponent(file)}`;
-
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 500;
 }
 
+/* NIEVE */
 
-/* =====================================================
-   LOAD SONG
-===================================================== */
+.snow-layer {
+    position: fixed;
+    inset: 0;
 
-function loadSong(index, autoplay = false) {
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.55;
 
-  currentSong = index;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white 50%, transparent 100%),
+        radial-gradient(2px 2px at 80px 120px, white 50%, transparent 100%),
+        radial-gradient(3px 3px at 150px 70px, white 50%, transparent 100%),
+        radial-gradient(2px 2px at 220px 180px, white 50%, transparent 100%),
+        radial-gradient(2px 2px at 300px 40px, white 50%, transparent 100%);
 
-  const song =
-    songs[currentSong];
+    background-size: 350px 230px;
 
-
-  audio.src =
-    getMusicURL(song.file);
-
-
-  songName.textContent =
-    `${song.title} — ${song.artist}`;
-
-
-  sideSong.textContent =
-    song.title;
-
-
-  musicError.textContent =
-    "";
-
-
-  if (autoplay) {
-
-    playCurrentSong();
-
-  }
-
+    animation: snowfall 12s linear infinite;
 }
 
+@keyframes snowfall {
+    from {
+        background-position: 0 0;
+    }
 
-/* =====================================================
-   PLAY
-===================================================== */
-
-function playCurrentSong() {
-
-  audio.play()
-    .then(() => {
-
-      isPlaying = true;
-
-      playPause.textContent =
-        "❚❚";
-
-      musicError.textContent =
-        "";
-
-    })
-    .catch(error => {
-
-      console.error(
-        "Music error:",
-        error
-      );
-
-      isPlaying = false;
-
-      playPause.textContent =
-        "▶";
-
-      musicError.textContent =
-        "♡ couldn't play ♡";
-
-    });
-
+    to {
+        background-position: 100px 500px;
+    }
 }
 
-
-/* =====================================================
-   PLAY / PAUSE
-===================================================== */
-
-playPause.addEventListener(
-  "click",
-  () => {
-
-    if (isPlaying) {
-
-      audio.pause();
-
-      isPlaying = false;
-
-      playPause.textContent =
-        "▶";
-
-    } else {
-
-      playCurrentSong();
-
-    }
-
-  }
-);
-
-
-/* =====================================================
-   NEXT
-===================================================== */
-
-document
-  .getElementById("nextSong")
-  .addEventListener(
-    "click",
-    () => {
-
-      currentSong =
-        (currentSong + 1)
-        % songs.length;
-
-      loadSong(
-        currentSong,
-        true
-      );
-
-    }
-  );
-
-
-/* =====================================================
-   PREVIOUS
-===================================================== */
-
-document
-  .getElementById("prevSong")
-  .addEventListener(
-    "click",
-    () => {
-
-      currentSong =
-        (
-          currentSong
-          - 1
-          + songs.length
-        )
-        % songs.length;
-
-      loadSong(
-        currentSong,
-        true
-      );
-
-    }
-  );
-
-
-/* =====================================================
-   AUTOMATIC NEXT SONG
-===================================================== */
-
-audio.addEventListener(
-  "ended",
-  () => {
-
-    currentSong =
-      (currentSong + 1)
-      % songs.length;
-
-    loadSong(
-      currentSong,
-      true
-    );
-
-  }
-);
-
-
-/* =====================================================
-   VOLUME
-===================================================== */
-
-volume.addEventListener(
-  "input",
-  () => {
-
-    audio.volume =
-      Number(volume.value);
-
-  }
-);
-
-
-audio.volume = 0.7;
-
-
-/* =====================================================
-   MUSIC WELCOME
-===================================================== */
-
-const musicWelcome =
-  document.getElementById(
-    "musicWelcome"
-  );
-
-
-document
-  .getElementById("musicYes")
-  .addEventListener(
-    "click",
-    () => {
-
-      musicWelcome.style.display =
-        "none";
-
-      loadSong(
-        0,
-        true
-      );
-
-    }
-  );
-
-
-document
-  .getElementById("musicNo")
-  .addEventListener(
-    "click",
-    () => {
-
-      musicWelcome.style.display =
-        "none";
-
-      loadSong(
-        0,
-        false
-      );
-
-    }
-  );
-
-
-/* =====================================================
-   LETTERS
-===================================================== */
-
-async function loadLetters() {
-
-  const list =
-    document.getElementById(
-      "lettersList"
-    );
-
-
-  list.innerHTML =
-    `<div class="center">
-      loading our mailbox... ♡
-    </div>`;
-
-
-  const {
-    data,
-    error
-  } =
-    await supabaseClient
-      .from("letters")
-      .select("*")
-      .order(
-        "created_at",
-        {
-          ascending: false
-        }
-      );
-
-
-  if (error) {
-
-    console.error(error);
-
-    list.innerHTML =
-      `<div class="center">
-        couldn't load our letters ♡
-      </div>`;
-
-    return;
-
-  }
-
-
-  if (!data || data.length === 0) {
-
-    list.innerHTML =
-      `<div class="center">
-        our mailbox is empty... ♡
-      </div>`;
-
-    return;
-
-  }
-
-
-  list.innerHTML = "";
-
-
-  data.forEach(
-    letter => {
-
-      const card =
-        document.createElement(
-          "div"
-        );
-
-      card.className =
-        "letter-card";
-
-
-      const title =
-        document.createElement(
-          "h3"
-        );
-
-      title.textContent =
-        `♡ ${letter.title}`;
-
-
-      const meta =
-        document.createElement(
-          "div"
-        );
-
-      meta.className =
-        "letter-meta";
-
-
-      const date =
-        new Date(
-          letter.created_at
-        ).toLocaleDateString();
-
-
-      meta.textContent =
-        `from ${letter.author} · ${date}`;
-
-
-      const body =
-        document.createElement(
-          "div"
-        );
-
-      body.className =
-        "letter-body";
-
-
-      body.textContent =
-        letter.body;
-
-
-      card.appendChild(title);
-
-      card.appendChild(meta);
-
-      card.appendChild(body);
-
-
-      list.appendChild(card);
-
-    }
-  );
-
+/* CONTENEDOR */
+
+.page-container {
+    width: min(100% - 32px, 920px);
+    margin: 0 auto;
 }
 
-
-/* =====================================================
-   LETTER MODAL
-===================================================== */
-
-const letterModal =
-  document.getElementById(
-    "letterModal"
-  );
-
-
-document
-  .getElementById(
-    "newLetterButton"
-  )
-  .addEventListener(
-    "click",
-    () => {
-
-      letterModal.classList.add(
-        "visible"
-      );
-
-    }
-  );
-
-
-document
-  .getElementById("closeLetter")
-  .addEventListener(
-    "click",
-    () => {
-
-      letterModal.classList.remove(
-        "visible"
-      );
-
-    }
-  );
-
-
-/* =====================================================
-   SAVE LETTER
-===================================================== */
-
-document
-  .getElementById("saveLetter")
-  .addEventListener(
-    "click",
-    async () => {
-
-      const title =
-        document
-          .getElementById(
-            "letterTitle"
-          )
-          .value
-          .trim();
-
-
-      const author =
-        document
-          .getElementById(
-            "letterAuthor"
-          )
-          .value
-          .trim();
-
-
-      const body =
-        document
-          .getElementById(
-            "letterBody"
-          )
-          .value
-          .trim();
-
-
-      const status =
-        document.getElementById(
-          "letterStatus"
-        );
-
-
-      if (
-        !title ||
-        !author ||
-        !body
-      ) {
-
-        status.textContent =
-          "♡ fill everything first ♡";
-
-        return;
-
-      }
-
-
-      status.textContent =
-        "sending... ♥";
-
-
-      const {
-        error
-      } =
-        await supabaseClient
-          .from("letters")
-          .insert([
-            {
-              title,
-              author,
-              body
-            }
-          ]);
-
-
-      if (error) {
-
-        console.error(error);
-
-        status.textContent =
-          "something went wrong ♡";
-
-        return;
-
-      }
-
-
-      status.textContent =
-        "sent ♥";
-
-
-      document
-        .getElementById(
-          "letterTitle"
-        )
-        .value = "";
-
-
-      document
-        .getElementById(
-          "letterAuthor"
-        )
-        .value = "";
-
-
-      document
-        .getElementById(
-          "letterBody"
-        )
-        .value = "";
-
-
-      setTimeout(
-        () => {
-
-          letterModal.classList.remove(
-            "visible"
-          );
-
-          status.textContent = "";
-
-          loadLetters();
-
-        },
-        700
-      );
-
-    }
-  );
-
-
-/* =====================================================
-   YES ♥
-===================================================== */
-
-const yesScreen =
-  document.getElementById(
-    "yesScreen"
-  );
-
-
-const lettersSection =
-  document.getElementById(
-    "letters"
-  );
-
-
-document
-  .getElementById("yesButton")
-  .addEventListener(
-    "click",
-    () => {
-
-      yesScreen.classList.add(
-        "visible"
-      );
-
-      createHeartRain();
-
-    }
-  );
-
-
-/* =====================================================
-   OPEN NEW CHAPTER
-===================================================== */
-
-document
-  .getElementById("openLetters")
-  .addEventListener(
-    "click",
-    () => {
-
-      yesScreen.classList.remove(
-        "visible"
-      );
-
-
-      lettersSection.classList.add(
-        "visible"
-      );
-
-
-      setTimeout(
-        () => {
-
-          lettersSection.scrollIntoView({
-            behavior: "smooth"
-          });
-
-        },
-        100
-      );
-
-
-      loadLetters();
-
-    }
-  );
-
-
-/* =====================================================
-   HEART RAIN
-===================================================== */
-
-function createHeartRain() {
-
-  const container =
-    document.getElementById(
-      "heartRain"
-    );
-
-
-  container.innerHTML = "";
-
-
-  for (
-    let i = 0;
-    i < 65;
-    i++
-  ) {
-
-    const heart =
-      document.createElement(
-        "div"
-      );
-
-
-    heart.className =
-      "falling-heart";
-
-
-    heart.textContent =
-      Math.random() > .5
-        ? "♥"
-        : "♡";
-
-
-    heart.style.left =
-      `${Math.random() * 100}%`;
-
-
-    heart.style.fontSize =
-      `${10 + Math.random() * 20}px`;
-
-
-    heart.style.animationDuration =
-      `${3 + Math.random() * 5}s`;
-
-
-    heart.style.animationDelay =
-      `${Math.random() * 2}s`;
-
-
-    container.appendChild(
-      heart
-    );
-
-  }
-
+/* INTRODUCCIÓN */
+
+.intro {
+    text-align: center;
+    padding: 65px 15px 40px;
 }
 
-
-/* =====================================================
-   ESC
-===================================================== */
-
-document.addEventListener(
-  "keydown",
-  event => {
-
-    if (
-      event.key === "Escape"
-    ) {
-
-      photoModal.classList.remove(
-        "visible"
-      );
-
-      letterModal.classList.remove(
-        "visible"
-      );
-
-      yesScreen.classList.remove(
-        "visible"
-      );
-
-    }
-
-  }
-);
-
-
-/* =====================================================
-   START
-===================================================== */
-
-loadPhotos();
-
-loadLetters();
-
-loadSong(
-  0,
-  false
-);
-
-/* =========================================================
-   SEASON CONTROLLER
-   SPOOKY VERSION + NUEVO COMIENZO
-========================================================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  (() => {
-
-    "use strict";
-
-
-  /* =======================================================
-     SUPABASE INDEPENDIENTE
-     No toca las variables del script original.
-  ======================================================= */
-
-  const SPOOKY_SUPABASE_URL =
-    "https://pphfojfvrqzwumugqlil.supabase.co";
-
-  const SPOOKY_SUPABASE_KEY =
-    "sb_publishable_eIRHuym799838CE6DWnRLg_lZO0EcEM";
-
-  const spookySupabase =
-    window.supabase.createClient(
-      SPOOKY_SUPABASE_URL,
-      SPOOKY_SUPABASE_KEY
-    );
-
-
-  /* =======================================================
-     ELEMENTOS PRINCIPALES
-  ======================================================= */
-
-  const seasonController =
-    document.getElementById("seasonController");
-
-  const seasonSelect =
-    document.getElementById("seasonSelect");
-
-  const spookySeason =
-    document.getElementById("spookySeason");
-
-  const originalWebsite =
-    document.getElementById("website");
-
-  const originalMusicWelcome =
-    document.getElementById("musicWelcome");
-
-  const originalMusicPlayer =
-    document.getElementById("musicPlayer");
-
-
-  if (!seasonController || !seasonSelect || !spookySeason) {
-    return;
-  }
-
-
-  /* =======================================================
-     TEMPORADA
-  ======================================================= */
-
-  const initialSeason = "spooky";
-
-
-  function showSpooky() {
-
-    seasonSelect.value = "spooky";
-
-    localStorage.setItem(
-      "amor-current-season",
-      "spooky"
-    );
-
-
-    /*
-      Ocultamos completamente la página original.
-    */
-
-    if (originalMusicWelcome) {
-      originalMusicWelcome.style.display = "none";
-    }
-
-    if (originalWebsite) {
-      originalWebsite.style.display = "none";
-    }
-
-    if (originalMusicPlayer) {
-      originalMusicPlayer.style.display = "none";
-    }
-
-
-    /*
-      Mostramos solamente Spooky.
-    */
-
-    spookySeason.style.display = "block";
-
-
-    /*
-      El único reproductor Spooky.
-    */
-
-    const miniPlayer =
-      document.getElementById("spookyMiniPlayer");
-
-    if (miniPlayer) {
-      miniPlayer.style.display = "block";
-    }
-
-
-    loadSpookyMusic();
-
-    loadSpookyMemories();
-    loadSpookyBoard();
-    loadSpookyLetters();
-    loadSpookyNotifications();
-
-  }
-
-
-  function showNuevoComienzo() {
-
-    seasonSelect.value = "nuevo-comienzo";
-
-    localStorage.setItem(
-      "amor-current-season",
-      "nuevo-comienzo"
-    );
-
-
-    /*
-      Ocultamos TODO Spooky.
-    */
-
-    spookySeason.style.display = "none";
-
-
-    const miniPlayer =
-      document.getElementById("spookyMiniPlayer");
-
-    if (miniPlayer) {
-      miniPlayer.style.display = "none";
-    }
-
-
-    /*
-      Recuperamos la página original.
-    */
-
-    if (originalWebsite) {
-      originalWebsite.style.display = "";
-    }
-
-
-    /*
-      El reproductor original vuelve solamente
-      en Nuevo Comienzo.
-    */
-
-    if (originalMusicPlayer) {
-      originalMusicPlayer.style.display = "";
-    }
-
-
-    /*
-      La ventana "¿Un poco de música?"
-      pertenece únicamente a esta temporada.
-
-      Si todavía no se ha elegido una opción,
-      vuelve a aparecer.
-    */
-
-    const musicChoice =
-      localStorage.getItem(
-        "nuevo-comienzo-music-choice"
-      );
-
-
-    if (
-      originalMusicWelcome &&
-      !musicChoice
-    ) {
-
-      originalMusicWelcome.style.display = "";
-
-    } else if (originalMusicWelcome) {
-
-      originalMusicWelcome.style.display = "none";
-
-    }
-
-  }
-
-
-  function changeSeason(value) {
-
-    if (value === "spooky") {
-
-      showSpooky();
-
-    } else {
-
-      showNuevoComienzo();
-
-    }
-
-  }
-
-
-  seasonSelect.addEventListener(
-    "change",
-    () => {
-      changeSeason(
-        seasonSelect.value
-      );
-    }
-  );
-
-
-  /*
-    Dejamos guardada la decisión de música
-    del sistema original.
-  */
-
-  const originalMusicYes =
-    document.getElementById("musicYes");
-
-  const originalMusicNo =
-    document.getElementById("musicNo");
-
-
-  if (originalMusicYes) {
-
-    originalMusicYes.addEventListener(
-      "click",
-      () => {
-
-        localStorage.setItem(
-          "nuevo-comienzo-music-choice",
-          "yes"
-        );
-
-      }
-    );
-
-  }
-
-
-  if (originalMusicNo) {
-
-    originalMusicNo.addEventListener(
-      "click",
-      () => {
-
-        localStorage.setItem(
-          "nuevo-comienzo-music-choice",
-          "no"
-        );
-
-      }
-    );
-
-  }
-
-
-  /* =======================================================
-     NAVEGACIÓN SPOOKY
-  ======================================================= */
-
-  document
-    .querySelectorAll(
-      "[data-spooky-target]"
-    )
-    .forEach(button => {
-
-      button.addEventListener(
-        "click",
-        () => {
-
-          const target =
-            button.dataset.spookyTarget;
-
-          document
-            .querySelectorAll(
-              ".spooky-section"
-            )
-            .forEach(section => {
-
-              section.classList.remove(
-                "spooky-active-section"
-              );
-
-            });
-
-
-          const destination =
-            document.getElementById(target);
-
-          if (destination) {
-
-            destination.classList.add(
-              "spooky-active-section"
-            );
-
-            destination.scrollIntoView({
-              behavior: "smooth",
-              block: "start"
-            });
-
-          }
-
-        }
-      );
-
-    });
-
-
-  /* =======================================================
-     MÚSICA SPOOKY
-  ======================================================= */
-
-  let spookySongs = [];
-  let spookyCurrentSong = 0;
-  let spookyPlaying = false;
-
-
-  const spookyAudio =
-    document.getElementById("spookyAudio");
-
-  const spookySongTitle =
-    document.getElementById("spookySongTitle");
-
-  const spookyMiniSong =
-    document.getElementById("spookyMiniSong");
-
-  const spookySongList =
-    document.getElementById("spookySongList");
-
-
-  function spookyStorageURL(fileName) {
-  return (
-    SPOOKY_SUPABASE_URL +
-    "/storage/v1/object/public/halloween-music/" +
-    encodeURIComponent(fileName)
-  );
+.small-decoration {
+    color: var(--gold);
+    font-size: 25px;
+    letter-spacing: 12px;
+    margin-bottom: 18px;
 }
 
+.eyebrow {
+    color: #eacb9b;
 
-  async function loadSpookyMusic() {
+    font-family: "DM Mono", monospace;
+    text-transform: uppercase;
 
-    if (!spookySongList) {
-      return;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+
+    margin-bottom: 17px;
+}
+
+h1 {
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(42px, 8vw, 76px);
+    line-height: 1.05;
+
+    color: #fff1d9;
+
+    text-shadow:
+        0 4px 0 #6b1729,
+        0 7px 18px #16030b;
+}
+
+h1 em {
+    color: #f0c77d;
+    font-weight: 600;
+}
+
+.intro-text {
+    margin-top: 20px;
+
+    color: #f2d9c7;
+
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* PROGRESO */
+
+.progress-box {
+    width: min(100%, 340px);
+
+    margin: 35px auto 0;
+    padding: 14px 16px;
+
+    background: linear-gradient(135deg, #68172b, #3e1020);
+
+    border: 1px solid #d5a45d;
+
+    box-shadow:
+        inset 0 1px 0 #ffffff35,
+        0 5px 15px #17040c66;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 9px;
+
+    color: #f4d8a8;
+
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.progress-track {
+    height: 9px;
+
+    background: #260a17;
+    border: 1px solid #a97843;
+
+    padding: 1px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+
+    background: linear-gradient(90deg, #d59a49, #ffe2a1);
+
+    transition: width 0.5s ease;
+}
+
+/* CALENDARIO */
+
+.calendar-section {
+    margin-top: 25px;
+    padding: 30px 22px 35px;
+
+    background: linear-gradient(145deg, #164532, #0d2c22);
+
+    border: 3px solid #c69b58;
+    outline: 1px solid #f4d89b;
+    outline-offset: -9px;
+
+    box-shadow: 0 12px 35px #09040c88;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    color: #f1d49b;
+}
+
+.section-heading span {
+    font-size: 22px;
+}
+
+.section-heading h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(23px, 5vw, 32px);
+    font-weight: 600;
+}
+
+.section-description {
+    text-align: center;
+
+    margin: 10px 0 30px;
+
+    color: #c9ddc9;
+    font-size: 13px;
+}
+
+/* CUADRÍCULA */
+
+.calendar-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 17px;
+
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* CAJITAS */
+
+.gift-box {
+    position: relative;
+
+    min-height: 112px;
+
+    border: 2px solid #f0cc86;
+    border-radius: 5px;
+
+    cursor: pointer;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    color: #fff2d6;
+
+    background:
+        linear-gradient(90deg, transparent 43%, #f0cc8644 43%, #f0cc8644 57%, transparent 57%),
+        linear-gradient(0deg, transparent 43%, #f0cc8644 43%, #f0cc8644 57%, transparent 57%),
+        linear-gradient(145deg, #c43d4d, #84162d);
+
+    box-shadow:
+        inset 0 2px 5px #ffffff55,
+        inset 0 -5px 8px #3a071b66,
+        0 5px 0 #6e1429,
+        0 8px 12px #00000055;
+
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.gift-box::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 13px;
+    height: 100%;
+
+    background: linear-gradient(90deg, #e8b866, #fff0b8, #c58a40);
+
+    opacity: 0.95;
+}
+
+.gift-box::after {
+    content: "✧";
+
+    position: absolute;
+    top: 6px;
+    right: 9px;
+
+    font-size: 13px;
+    color: #ffe4a6;
+}
+
+.gift-box:hover:not(:disabled) {
+    transform: translateY(-5px) scale(1.035);
+    filter: brightness(1.13);
+}
+
+.gift-box:active:not(:disabled) {
+    transform: translateY(2px);
+}
+
+.gift-number {
+    position: relative;
+    z-index: 1;
+
+    font-family: "Playfair Display", serif;
+    font-size: 32px;
+    font-weight: 700;
+
+    text-shadow: 0 2px 3px #4c0a1a;
+}
+
+.gift-icon {
+    position: relative;
+    z-index: 1;
+
+    font-size: 18px;
+}
+
+.gift-status {
+    position: relative;
+    z-index: 1;
+
+    font-family: "DM Mono", monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* CAJITAS BLOQUEADAS */
+
+.gift-box.locked {
+    cursor: not-allowed;
+
+    filter: grayscale(0.55) brightness(0.65);
+
+    background:
+        linear-gradient(90deg, transparent 43%, #d2bd8b55 43%, #d2bd8b55 57%, transparent 57%),
+        linear-gradient(0deg, transparent 43%, #d2bd8b55 43%, #d2bd8b55 57%, transparent 57%),
+        linear-gradient(145deg, #63736b, #34473d);
+
+    border-color: #9caa91;
+
+    box-shadow:
+        inset 0 2px 5px #ffffff33,
+        0 5px 0 #26382e;
+}
+
+/* DÍA 24 */
+
+.gift-box.special {
+    background:
+        linear-gradient(90deg, transparent 43%, #fff0b8 43%, #fff0b8 57%, transparent 57%),
+        linear-gradient(0deg, transparent 43%, #fff0b8 43%, #fff0b8 57%, transparent 57%),
+        linear-gradient(145deg, #e6b65c, #a86a25);
+
+    border-color: #fff0b8;
+    color: #fff9e8;
+}
+
+.gift-box.special.locked {
+    filter: grayscale(0.6) brightness(0.65);
+}
+
+/* ESTADO DE CARGA */
+
+.loading {
+    grid-column: 1 / -1;
+
+    text-align: center;
+    padding: 30px;
+
+    color: #f1d49b;
+}
+
+.calendar-status {
+    min-height: 20px;
+
+    margin-top: 20px;
+
+    text-align: center;
+
+    color: #f1d49b;
+    font-size: 12px;
+}
+
+/* NOTA INFERIOR */
+
+.bottom-note {
+    text-align: center;
+    padding: 50px 15px 35px;
+
+    color: #f4d8b7;
+}
+
+.ornament {
+    color: var(--gold);
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.bottom-note p {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.bottom-note span {
+    display: block;
+
+    margin-top: 14px;
+
+    color: #e9bd7a;
+
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* PIE */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 18px 5px 25px;
+
+    color: #c69d83;
+
+    border-top: 1px solid #ffffff25;
+
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+/* VENTANA DEL REGALO */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    z-index: 20;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 18px;
+
+    background: #10050dcc;
+    backdrop-filter: blur(5px);
+}
+
+.modal-overlay.visible {
+    display: flex;
+}
+
+.gift-window {
+    width: min(100%, 550px);
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: #fff3df;
+    color: var(--text);
+
+    border: 3px solid #d4a65f;
+
+    box-shadow:
+        0 0 0 3px #5e1727,
+        0 15px 60px #00000099;
+
+    animation: appear 0.25s ease-out;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(12px);
     }
 
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
 
-    spookySongList.innerHTML =
-      "<div class='spooky-song'>Cargando música...</div>";
+.window-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
+    padding: 12px 15px;
 
-    const { data, error } =
-      await spookySupabase
-        .storage
-        .from("halloween-music")
-        .list(
-          "",
-          {
-            limit: 100,
-            sortBy: {
-              column: "name",
-              order: "asc"
-            }
-          }
-        );
+    color: #fff0d3;
 
+    background: linear-gradient(#a52d43, #681329);
 
-    if (error) {
+    border-bottom: 2px solid #e8c17e;
 
-      spookySongs = [];
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
 
-      spookySongList.innerHTML =
-        "<div class='spooky-song'>" +
-        "No se pudo cargar la música." +
-        "</div>";
+.close-button {
+    width: 25px;
+    height: 25px;
 
-      return;
+    border: 1px solid #f3d9aa;
 
+    background: linear-gradient(#d94b57, #8b172b);
+
+    color: white;
+    font-size: 20px;
+    line-height: 18px;
+
+    cursor: pointer;
+}
+
+.close-button:hover {
+    filter: brightness(1.2);
+}
+
+.window-content {
+    padding: 30px 28px;
+    text-align: center;
+}
+
+.modal-decoration {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.modal-day {
+    color: #a36b36;
+
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.window-content h2 {
+    margin-top: 9px;
+
+    color: #751b30;
+
+    font-family: "Playfair Display", serif;
+    font-size: clamp(25px, 5vw, 34px);
+}
+
+.modal-divider {
+    margin: 18px 0;
+
+    color: #b98542;
+    letter-spacing: 7px;
+}
+
+.gift-text {
+    color: #56303a;
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* IMÁGENES */
+
+.gift-images {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.gift-images:empty {
+    display: none;
+}
+
+.gift-image-item {
+    margin: 0;
+    min-width: 0;
+}
+
+.gift-image-item img {
+    display: block;
+
+    width: 100%;
+    max-height: 300px;
+
+    object-fit: cover;
+
+    border: 4px solid white;
+    outline: 1px solid #d6b77f;
+
+    box-shadow: 0 3px 10px #4d1b2425;
+}
+
+.gift-image-item figcaption {
+    margin-top: 7px;
+
+    color: #865b50;
+
+    font-size: 11px;
+    font-style: italic;
+}
+
+.modal-signature {
+    margin-top: 28px;
+
+    color: #9a5d48;
+
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 16px;
+}
+
+.window-footer {
+    padding: 10px;
+
+    text-align: center;
+
+    background: #ead6b9;
+
+    border-top: 1px solid #d5b17c;
+
+    color: #86552f;
+
+    font-family: "DM Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* MÓVILES */
+
+@media (max-width: 600px) {
+
+    .top-bar {
+        font-size: 8px;
+        padding: 9px 12px;
+        letter-spacing: 0.7px;
     }
 
-
-    spookySongs =
-      (data || [])
-        .filter(file => {
-
-          const name =
-            file.name.toLowerCase();
-
-          return (
-            name.endsWith(".mp3") ||
-            name.endsWith(".wav") ||
-            name.endsWith(".ogg") ||
-            name.endsWith(".m4a")
-          );
-
-        })
-        .slice(0, 20);
-
-
-    if (!spookySongs.length) {
-
-      spookySongList.innerHTML =
-        "<div class='spooky-song'>" +
-        "Añade canciones en music/halloween." +
-        "</div>";
-
-      if (spookySongTitle) {
-        spookySongTitle.textContent =
-          "Sin canciones";
-      }
-
-      if (spookyMiniSong) {
-        spookyMiniSong.textContent =
-          "Sin canciones";
-      }
-
-      return;
-
+    .intro {
+        padding-top: 48px;
     }
 
-
-    renderSpookySongList();
-
-    loadSpookySong(
-      0,
-      false
-    );
-
-  }
-
-
-  function renderSpookySongList() {
-
-    spookySongList.innerHTML = "";
-
-
-    spookySongs.forEach(
-      (song, index) => {
-
-        const item =
-          document.createElement("div");
-
-        item.className =
-          "spooky-song";
-
-
-        item.textContent =
-          `${index + 1}. ${cleanSongName(song.name)}`;
-
-
-        item.addEventListener(
-          "click",
-          () => {
-
-            loadSpookySong(
-              index,
-              true
-            );
-
-          }
-        );
-
-
-        spookySongList.appendChild(item);
-
-      }
-    );
-
-  }
-
-
-  function cleanSongName(name) {
-
-    return name
-      .replace(/\.[^/.]+$/, "")
-      .replace(/[-_]+/g, " ");
-
-  }
-
-
-  function updateSpookySongUI() {
-
-    if (!spookySongs.length) {
-      return;
+    .calendar-section {
+        padding: 25px 16px 30px;
     }
 
-
-    const song =
-      spookySongs[
-        spookyCurrentSong
-      ];
-
-
-    const title =
-      cleanSongName(song.name);
-
-
-    if (spookySongTitle) {
-      spookySongTitle.textContent =
-        title;
+    .calendar-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
     }
 
-
-    if (spookyMiniSong) {
-      spookyMiniSong.textContent =
-        title;
+    .gift-box {
+        min-height: 100px;
     }
 
-
-    document
-      .querySelectorAll(
-        ".spooky-song"
-      )
-      .forEach(
-        (element, index) => {
-
-          element.classList.toggle(
-            "current",
-            index === spookyCurrentSong
-          );
-
-        }
-      );
-
-  }
-
-
-  function loadSpookySong(
-    index,
-    autoplay
-  ) {
-
-    if (!spookySongs.length) {
-      return;
+    .gift-number {
+        font-size: 28px;
     }
 
-
-    if (index < 0) {
-      index =
-        spookySongs.length - 1;
+    .window-content {
+        padding: 25px 18px;
     }
 
-
-    if (
-      index >=
-      spookySongs.length
-    ) {
-      index = 0;
+    .gift-images {
+        grid-template-columns: 1fr;
     }
 
+    .gift-image-item img {
+        max-height: 350px;
+    }
+}
 
-    spookyCurrentSong = index;
+@media (max-width: 360px) {
 
-
-    const song =
-      spookySongs[
-        spookyCurrentSong
-      ];
-
-
-    spookyAudio.src =
-      spookyStorageURL(
-        song.name
-      );
-
-
-    spookyAudio.load();
-
-
-    updateSpookySongUI();
-
-
-    if (autoplay) {
-
-      spookyAudio
-        .play()
-        .then(() => {
-
-          spookyPlaying = true;
-          updatePlayButtons();
-
-        })
-        .catch(() => {
-
-          spookyPlaying = false;
-          updatePlayButtons();
-
-        });
-
+    .calendar-grid {
+        gap: 8px;
     }
 
-  }
-
-
-  function toggleSpookyMusic() {
-
-    if (!spookySongs.length) {
-      return;
+    .gift-box {
+        min-height: 88px;
     }
 
-
-    if (spookyAudio.paused) {
-
-      spookyAudio
-        .play()
-        .then(() => {
-
-          spookyPlaying = true;
-          updatePlayButtons();
-
-        })
-        .catch(() => {});
-
-    } else {
-
-      spookyAudio.pause();
-
-      spookyPlaying = false;
-
-      updatePlayButtons();
-
+    .gift-number {
+        font-size: 25px;
     }
 
-  }
-
-
-  function updatePlayButtons() {
-
-    const buttons = [
-      document.getElementById(
-        "spookyPlay"
-      ),
-      document.getElementById(
-        "spookyMiniPlay"
-      )
-    ];
-
-
-    buttons.forEach(button => {
-
-      if (!button) {
-        return;
-      }
-
-      button.textContent =
-        spookyPlaying
-          ? "PAUSE"
-          : "PLAY";
-
-    });
-
-  }
-
-
-  function nextSpookySong() {
-
-    loadSpookySong(
-      spookyCurrentSong + 1,
-      true
-    );
-
-  }
-
-
-  function previousSpookySong() {
-
-    loadSpookySong(
-      spookyCurrentSong - 1,
-      true
-    );
-
-  }
-
-
-  document
-    .getElementById("spookyPlay")
-    ?.addEventListener(
-      "click",
-      toggleSpookyMusic
-    );
-
-
-  document
-    .getElementById("spookyMiniPlay")
-    ?.addEventListener(
-      "click",
-      toggleSpookyMusic
-    );
-
-
-  document
-    .getElementById("spookyNext")
-    ?.addEventListener(
-      "click",
-      nextSpookySong
-    );
-
-
-  document
-    .getElementById("spookyMiniNext")
-    ?.addEventListener(
-      "click",
-      nextSpookySong
-    );
-
-
-  document
-    .getElementById("spookyPrev")
-    ?.addEventListener(
-      "click",
-      previousSpookySong
-    );
-
-
-  document
-    .getElementById("spookyMiniPrev")
-    ?.addEventListener(
-      "click",
-      previousSpookySong
-    );
-
-
-  spookyAudio.addEventListener(
-    "ended",
-    nextSpookySong
-  );
-
-
-  /* =======================================================
-     CERRAR MINI PLAYER
-  ======================================================= */
-
-  document
-    .getElementById("spookyMiniClose")
-    ?.addEventListener(
-      "click",
-      () => {
-
-        const player =
-          document.getElementById(
-            "spookyMiniPlayer"
-          );
-
-        if (player) {
-          player.style.display = "none";
-        }
-
-      }
-    );
-
-
-  /* =======================================================
-     MEMORIAS
-  ======================================================= */
-
-  const memoryTitle =
-    document.getElementById(
-      "spookyMemoryTitle"
-    );
-
-  const memoryDescription =
-    document.getElementById(
-      "spookyMemoryDescription"
-    );
-
-  const memoryFile =
-    document.getElementById(
-      "spookyMemoryFile"
-    );
-
-  const memoryStatus =
-    document.getElementById(
-      "spookyMemoryStatus"
-    );
-
-  const memoryGallery =
-    document.getElementById(
-      "spookyMemoryGallery"
-    );
-
-
-  async function loadSpookyMemories() {
-
-    if (!memoryGallery) {
-      return;
+    .gift-status {
+        font-size: 7px;
     }
-
-
-    const { data, error } =
-      await spookySupabase
-        .from("halloween_memories")
-        .select("*")
-        .order(
-          "created_at",
-          {
-            ascending: false
-          }
-        );
-
-
-    if (error) {
-
-      memoryGallery.innerHTML =
-        "<div class='spooky-memory'>" +
-        "Todavía no hay memorias disponibles." +
-        "</div>";
-
-      return;
-
-    }
-
-
-    memoryGallery.innerHTML = "";
-
-
-    (data || []).forEach(
-      memory => {
-
-        const box =
-          document.createElement("article");
-
-        box.className =
-          "spooky-memory";
-
-
-        let media = "";
-
-
-        const path =
-          memory.file_path;
-
-
-        const url =
-          spookySupabase
-            .storage
-            .from("halloween-memories")
-            .getPublicUrl(path)
-            .data
-            .publicUrl;
-
-
-        if (
-          memory.file_type === "image"
-        ) {
-
-          media =
-            `<img src="${url}" alt="">`;
-
-        } else if (
-          memory.file_type === "video"
-        ) {
-
-          media =
-            `<video src="${url}" controls></video>`;
-
-        } else if (
-          memory.file_type === "audio"
-        ) {
-
-          media =
-            `<audio src="${url}" controls></audio>`;
-
-        }
-
-
-        box.innerHTML = `
-
-          ${media}
-
-          <h3>
-            ${escapeHTML(memory.title || "Recuerdo")}
-          </h3>
-
-          <p>
-            ${escapeHTML(memory.description || "")}
-          </p>
-
-        `;
-
-
-        memoryGallery.appendChild(box);
-
-      }
-    );
-
-  }
-
-
-  document
-    .getElementById("spookyUploadMemory")
-    ?.addEventListener(
-      "click",
-      uploadSpookyMemory
-    );
-
-
-  async function uploadSpookyMemory() {
-
-    const file =
-      memoryFile?.files?.[0];
-
-
-    if (!file) {
-
-      memoryStatus.textContent =
-        "Selecciona un archivo.";
-
-      return;
-
-    }
-
-
-    memoryStatus.textContent =
-      "Guardando...";
-
-
-    const safeName =
-      file.name
-        .replace(
-          /[^a-zA-Z0-9._-]/g,
-          "_"
-        );
-
-
-    const path =
-      "halloween/" +
-      crypto.randomUUID() +
-      "-" +
-      safeName;
-
-
-    const { error: uploadError } =
-      await spookySupabase
-        .storage
-        .from("halloween-memories")
-        .upload(
-          path,
-          file,
-          {
-            upsert: false
-          }
-        );
-
-
-    if (uploadError) {
-
-      memoryStatus.textContent =
-        "No se pudo subir el archivo.";
-
-      return;
-
-    }
-
-
-    let fileType =
-      "audio";
-
-
-    if (
-      file.type.startsWith("image/")
-    ) {
-
-      fileType = "image";
-
-    } else if (
-      file.type.startsWith("video/")
-    ) {
-
-      fileType = "video";
-
-    }
-
-
-    const { error: dbError } =
-      await spookySupabase
-        .from("halloween_memories")
-        .insert({
-          title:
-            memoryTitle.value.trim() ||
-            "Recuerdo",
-
-          description:
-            memoryDescription.value.trim(),
-
-          file_name:
-            file.name,
-
-          file_path:
-            path,
-
-          file_type:
-            fileType,
-
-          mime_type:
-            file.type
-        });
-
-
-    if (dbError) {
-
-      memoryStatus.textContent =
-        "El archivo se subió, pero no se guardó la memoria.";
-
-      return;
-
-    }
-
-
-    memoryStatus.textContent =
-      "Recuerdo guardado.";
-
-
-    memoryTitle.value = "";
-    memoryDescription.value = "";
-    memoryFile.value = "";
-
-
-    loadSpookyMemories();
-
-  }
-
-
-  /* =======================================================
-     TABLÓN
-  ======================================================= */
-
-  let spookyBoardType =
-    "queja";
-
-
-  document
-    .querySelectorAll(
-      ".spooky-board-type"
-    )
-    .forEach(button => {
-
-      button.addEventListener(
-        "click",
-        () => {
-
-          document
-            .querySelectorAll(
-              ".spooky-board-type"
-            )
-            .forEach(
-              item => {
-
-                item.classList.remove(
-                  "active"
-                );
-
-              }
-            );
-
-
-          button.classList.add(
-            "active"
-          );
-
-
-          spookyBoardType =
-            button.dataset.boardType;
-
-
-          loadSpookyBoard();
-
-        }
-      );
-
-    });
-
-
-  async function loadSpookyBoard() {
-
-    const list =
-      document.getElementById(
-        "spookyBoardList"
-      );
-
-
-    if (!list) {
-      return;
-    }
-
-
-    const { data, error } =
-      await spookySupabase
-        .from("halloween_board")
-        .select("*")
-        .eq(
-          "type",
-          spookyBoardType
-        )
-        .order(
-          "created_at",
-          {
-            ascending: false
-          }
-        );
-
-
-    if (error) {
-
-      list.innerHTML =
-        "<div class='spooky-board-item'>" +
-        "Todavía no hay publicaciones." +
-        "</div>";
-
-      return;
-
-    }
-
-
-    list.innerHTML = "";
-
-
-    (data || []).forEach(
-      item => {
-
-        const box =
-          document.createElement("article");
-
-        box.className =
-          `spooky-board-item ${item.type}`;
-
-
-        box.innerHTML = `
-
-          <strong>
-            ${escapeHTML(item.author || "Anónimo")}
-          </strong>
-
-          <p>
-            ${escapeHTML(item.content || "")}
-          </p>
-
-        `;
-
-
-        list.appendChild(box);
-
-      }
-    );
-
-  }
-
-
-  document
-    .getElementById("spookyAddBoard")
-    ?.addEventListener(
-      "click",
-      addSpookyBoard
-    );
-
-
-  async function addSpookyBoard() {
-
-    const author =
-      document.getElementById(
-        "spookyBoardAuthor"
-      ).value.trim();
-
-
-    const content =
-      document.getElementById(
-        "spookyBoardContent"
-      ).value.trim();
-
-
-    if (!content) {
-      return;
-    }
-
-
-    const { error } =
-      await spookySupabase
-        .from("halloween_board")
-        .insert({
-          type:
-            spookyBoardType,
-
-          author:
-            author || "Anónimo",
-
-          content
-        });
-
-
-    if (error) {
-
-      alert(
-        "No se pudo guardar el mensaje."
-      );
-
-      return;
-
-    }
-
-
-    document.getElementById(
-      "spookyBoardContent"
-    ).value = "";
-
-
-    loadSpookyBoard();
-
-  }
-
-
-  /* =======================================================
-     CARTAS SPOOKY
-  ======================================================= */
-
-  async function loadSpookyLetters() {
-
-    const list =
-      document.getElementById(
-        "spookyLettersList"
-      );
-
-
-    if (!list) {
-      return;
-    }
-
-
-    const { data, error } =
-      await spookySupabase
-        .from("halloween_letters")
-        .select("*")
-        .order(
-          "created_at",
-          {
-            ascending: false
-          }
-        );
-
-
-    if (error) {
-
-      list.innerHTML =
-        "<div class='spooky-letter'>" +
-        "Todavía no hay cartas." +
-        "</div>";
-
-      return;
-
-    }
-
-
-    list.innerHTML = "";
-
-
-    (data || []).forEach(
-      letter => {
-
-        const article =
-          document.createElement("article");
-
-        article.className =
-          "spooky-letter";
-
-
-        article.innerHTML = `
-
-          <h3>
-            ${escapeHTML(letter.title || "Carta")}
-          </h3>
-
-          <div class="spooky-letter-author">
-            ${escapeHTML(letter.author || "Anónimo")}
-          </div>
-
-          <p>
-            ${escapeHTML(letter.body || "")}
-          </p>
-
-        `;
-
-
-        list.appendChild(article);
-
-      }
-    );
-
-  }
-
-
-  document
-    .getElementById("spookySaveLetter")
-    ?.addEventListener(
-      "click",
-      saveSpookyLetter
-    );
-
-
-  async function saveSpookyLetter() {
-
-    const author =
-      document.getElementById(
-        "spookyLetterAuthor"
-      ).value.trim();
-
-
-    const title =
-      document.getElementById(
-        "spookyLetterTitle"
-      ).value.trim();
-
-
-    const body =
-      document.getElementById(
-        "spookyLetterBody"
-      ).value.trim();
-
-
-    const status =
-      document.getElementById(
-        "spookyLetterStatus"
-      );
-
-
-    if (!body) {
-
-      status.textContent =
-        "Escribe algo antes de guardar.";
-
-      return;
-
-    }
-
-
-    const { error } =
-      await spookySupabase
-        .from("halloween_letters")
-        .insert({
-          title:
-            title || "Carta spooky",
-
-          author:
-            author || "Anónimo",
-
-          body
-        });
-
-
-    if (error) {
-
-      status.textContent =
-        "No se pudo guardar la carta.";
-
-      return;
-
-    }
-
-
-    status.textContent =
-      "Carta guardada.";
-
-
-    document.getElementById(
-      "spookyLetterAuthor"
-    ).value = "";
-
-    document.getElementById(
-      "spookyLetterTitle"
-    ).value = "";
-
-    document.getElementById(
-      "spookyLetterBody"
-    ).value = "";
-
-
-    loadSpookyLetters();
-
-  }
-
-
-  /* =======================================================
-     NOTIFICACIONES
-  ======================================================= */
-
-  const notificationBox =
-    document.getElementById(
-      "spookyNotifications"
-    );
-
-
-  document
-    .getElementById(
-      "spookyNotificationsButton"
-    )
-    ?.addEventListener(
-      "click",
-      () => {
-
-        notificationBox.classList.add(
-          "show"
-        );
-
-        loadSpookyNotifications();
-
-      }
-    );
-
-
-  document
-    .getElementById(
-      "spookyNotificationsClose"
-    )
-    ?.addEventListener(
-      "click",
-      () => {
-
-        notificationBox.classList.remove(
-          "show"
-        );
-
-      }
-    );
-
-
-  async function loadSpookyNotifications() {
-
-    const list =
-      document.getElementById(
-        "spookyNotificationsList"
-      );
-
-
-    const count =
-      document.getElementById(
-        "spookyNotificationCount"
-      );
-
-
-    if (!list) {
-      return;
-    }
-
-
-    const { data, error } =
-      await spookySupabase
-        .from("halloween_notifications")
-        .select("*")
-        .order(
-          "created_at",
-          {
-            ascending: false
-          }
-        )
-        .limit(30);
-
-
-    if (error) {
-
-      list.innerHTML =
-        "<div class='spooky-notification'>" +
-        "No hay notificaciones todavía." +
-        "</div>";
-
-      if (count) {
-        count.textContent = "0";
-      }
-
-      return;
-
-    }
-
-
-    list.innerHTML = "";
-
-
-    const notifications =
-      data || [];
-
-
-    if (count) {
-
-      count.textContent =
-        notifications.length;
-
-    }
-
-
-    notifications.forEach(
-      notification => {
-
-        const item =
-          document.createElement("article");
-
-        item.className =
-          "spooky-notification";
-
-
-        item.innerHTML = `
-
-          <strong>
-            ${escapeHTML(
-              notification.title ||
-              "Nueva notificación"
-            )}
-          </strong>
-
-          <p>
-            ${escapeHTML(
-              notification.message ||
-              ""
-            )}
-          </p>
-
-        `;
-
-
-        list.appendChild(item);
-
-      }
-    );
-
-  }
-
-
-  /* =======================================================
-     SEGURIDAD DE TEXTO
-  ======================================================= */
-
-  function escapeHTML(value) {
-
-    return String(value)
-      .replace(
-        /&/g,
-        "&amp;"
-      )
-      .replace(
-        /</g,
-        "&lt;"
-      )
-      .replace(
-        />/g,
-        "&gt;"
-      )
-      .replace(
-        /"/g,
-        "&quot;"
-      )
-      .replace(
-        /'/g,
-        "&#039;"
-      );
-
-  }
-
-
-  /* =======================================================
-     INICIO
-  ======================================================= */
-
-  changeSeason(
-  initialSeason
-);
-
-  })();
-
-});
+}
